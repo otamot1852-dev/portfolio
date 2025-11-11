@@ -555,23 +555,74 @@ body {
     position: absolute;
     width: 120px;
     height: 120px;
-    border-radius: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     cursor: pointer;
     transition: all 0.3s ease;
-    font-weight: 700;
-    font-size: 1.2rem;
-    color: var(--white);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
     animation: floatIcon 15s infinite ease-in-out;
+    overflow: visible;
+}
+
+.project-icon-text {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    background: rgba(0, 0, 0, 0.8);
+    color: var(--white);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 100;
+}
+
+.project-icon-text.show {
+    opacity: 1;
 }
 
 .project-icon:hover {
     transform: scale(1.2) rotate(5deg);
     z-index: 10;
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* 다양한 도형 스타일 */
+.project-icon.shape-circle {
+    border-radius: 50%;
+}
+
+.project-icon.shape-triangle {
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    border-radius: 0;
+}
+
+.project-icon.shape-square {
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+    border-radius: 0;
+}
+
+.project-icon.shape-diamond {
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    border-radius: 0;
+}
+
+.project-icon.shape-hexagon {
+    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+    border-radius: 0;
+}
+
+.project-icon.shape-pentagon {
+    clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+    border-radius: 0;
+}
+
+.project-icon.shape-star {
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    border-radius: 0;
 }
 
 .project-icon-1 {

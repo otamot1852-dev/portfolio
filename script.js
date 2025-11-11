@@ -78,19 +78,22 @@ document.querySelectorAll('.project-slide').forEach(slide => {
 // Create and position project icons randomly
 const projectsIconContainer = document.getElementById('projectsIconContainer');
 const projectIcons = [
-    { name: 'App Design', color: 'project-icon-1' },
-    { name: 'Logo', color: 'project-icon-2' },
-    { name: 'Poster', color: 'project-icon-3' },
-    { name: 'Package', color: 'project-icon-4' },
-    { name: 'Branding', color: 'project-icon-5' },
-    { name: 'Illustration', color: 'project-icon-6' },
-    { name: 'Typography', color: 'project-icon-1' },
-    { name: 'Editorial', color: 'project-icon-2' },
-    { name: 'Motion', color: 'project-icon-3' },
-    { name: '3D', color: 'project-icon-4' },
-    { name: 'Photography', color: 'project-icon-5' },
-    { name: 'Print', color: 'project-icon-6' }
+    { name: 'App Design', color: 'project-icon-1', shape: 'shape-circle' },
+    { name: 'Logo', color: 'project-icon-2', shape: 'shape-triangle' },
+    { name: 'Poster', color: 'project-icon-3', shape: 'shape-square' },
+    { name: 'Package', color: 'project-icon-4', shape: 'shape-diamond' },
+    { name: 'Branding', color: 'project-icon-5', shape: 'shape-hexagon' },
+    { name: 'Illustration', color: 'project-icon-6', shape: 'shape-pentagon' },
+    { name: 'Typography', color: 'project-icon-1', shape: 'shape-star' },
+    { name: 'Editorial', color: 'project-icon-2', shape: 'shape-circle' },
+    { name: 'Motion', color: 'project-icon-3', shape: 'shape-triangle' },
+    { name: '3D', color: 'project-icon-4', shape: 'shape-square' },
+    { name: 'Photography', color: 'project-icon-5', shape: 'shape-diamond' },
+    { name: 'Print', color: 'project-icon-6', shape: 'shape-hexagon' }
 ];
+
+// 호버 타이머를 저장할 객체
+const hoverTimers = new Map();
 
 function createProjectIcons() {
     const containerWidth = projectsIconContainer.offsetWidth;
@@ -99,8 +102,13 @@ function createProjectIcons() {
     
     projectIcons.forEach((project, index) => {
         const icon = document.createElement('div');
-        icon.className = `project-icon ${project.color}`;
-        icon.textContent = project.name;
+        icon.className = `project-icon ${project.color} ${project.shape}`;
+        
+        // 텍스트를 별도 요소로 생성
+        const textElement = document.createElement('div');
+        textElement.className = 'project-icon-text';
+        textElement.textContent = project.name;
+        icon.appendChild(textElement);
         
         // Random position with collision detection
         let attempts = 0;
@@ -114,6 +122,23 @@ function createProjectIcons() {
         icon.style.left = `${x}px`;
         icon.style.top = `${y}px`;
         icon.style.animationDelay = `${index * 0.5}s`;
+        
+        // 호버 이벤트 - 1초 후 텍스트 표시
+        let hoverTimer;
+        icon.addEventListener('mouseenter', () => {
+            hoverTimer = setTimeout(() => {
+                textElement.classList.add('show');
+            }, 1000);
+            hoverTimers.set(icon, hoverTimer);
+        });
+        
+        icon.addEventListener('mouseleave', () => {
+            if (hoverTimer) {
+                clearTimeout(hoverTimer);
+                hoverTimers.delete(icon);
+            }
+            textElement.classList.remove('show');
+        });
         
         // Add click interaction
         icon.addEventListener('click', () => {
@@ -149,6 +174,10 @@ let resizeTimer;
 window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
+        // 모든 타이머 정리
+        hoverTimers.forEach((timer) => clearTimeout(timer));
+        hoverTimers.clear();
+        
         const icons = document.querySelectorAll('.project-icon');
         icons.forEach(icon => icon.remove());
         createProjectIcons();
